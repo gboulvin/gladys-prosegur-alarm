@@ -2,9 +2,7 @@
 
 Prosegur alarms: arm, disarm, alarm status, cameras
 
-_Intégration Prosegur Alarm pour Gladys Assistant._
-
-An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
+An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js). Cloud only: it talks to the Prosegur Smart service (Spain, Portugal, Argentina, Chile, Colombia, Paraguay, Uruguay).
 
 > Status: in development. Follow the progress in the [issues](https://github.com/gboulvin/gladys-prosegur-alarm/issues).
 

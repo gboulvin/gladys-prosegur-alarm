@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2a4a"/>
+      <stop offset="1" stop-color="#14508a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <circle cx="400" cy="210" r="150" fill="#ffffff" fill-opacity="0.06"/>
+  <path d="M400 80 L510 120 L510 215 C510 280 465 325 400 350 C335 325 290 280 290 215 L290 120 Z" fill="#ffffff"/>
+  <path d="M400 100 L492 133 L492 213 C492 267 455 305 400 327 C345 305 308 267 308 213 L308 133 Z" fill="#e30613"/>
+  <rect x="368" y="205" width="64" height="52" rx="8" fill="#ffffff"/>
+  <path d="M378 205 L378 188 C378 172 422 172 422 188 L422 205" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="400" cy="226" r="7" fill="#e30613"/>
+  <rect x="396" y="228" width="8" height="16" rx="3" fill="#e30613"/>
+  <text x="400" y="440" font-family="DejaVu Sans, Arial, sans-serif" font-size="64" font-weight="bold" fill="#ffffff" text-anchor="middle">Prosegur Alarm</text>
+  <text x="400" y="487" font-family="DejaVu Sans, Arial, sans-serif" font-size="26" fill="#bcd3ea" text-anchor="middle">Arm · Disarm · Status · Cameras</text>
+</svg>
