@@ -4,176 +4,537 @@
   "name": "Prosegur Alarm",
   "description": {
     "en": "Prosegur alarms: arm, disarm, alarm status, cameras",
-    "fr": "Intégration Prosegur Alarm pour Gladys Assistant.",
-    "de": "Prosegur Alarm-Integration für Gladys Assistant.",
-    "es": "Integración de Prosegur Alarm para Gladys Assistant."
+    "fr": "Alarmes Prosegur : armer, désarmer, état, caméras",
+    "de": "Prosegur-Alarmanlagen: scharf, unscharf, Status, Kameras",
+    "es": "Alarmas Prosegur: armar, desarmar, estado y cámaras"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-prosegur-alarm:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-prosegur-alarm/main/cover.png",
   "categories": ["security"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Prosegur account",
+        "fr": "Compte Prosegur",
+        "de": "Prosegur-Konto",
+        "es": "Cuenta Prosegur"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Sign in with the user and password of your Prosegur Smart app. Your alarm panels and cameras are found automatically. The credentials are only sent to Prosegur.",
+        "fr": "Connectez-vous avec l’identifiant et le mot de passe de votre application Prosegur Smart. Vos centrales et caméras sont trouvées automatiquement. Les identifiants ne sont envoyés qu’à Prosegur.",
+        "de": "Melden Sie sich mit Benutzer und Passwort Ihrer Prosegur-Smart-App an. Zentralen und Kameras werden automatisch gefunden. Die Zugangsdaten gehen nur an Prosegur.",
+        "es": "Inicie sesión con el usuario y la contraseña de su app Prosegur Smart. Sus centrales y cámaras se detectan automáticamente. Las credenciales solo se envían a Prosegur."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.home-assistant.io/integrations/prosegur/",
+          "label": {
+            "en": "Home Assistant documentation",
+            "fr": "Documentation Home Assistant",
+            "de": "Home-Assistant-Dokumentation",
+            "es": "Documentación de Home Assistant"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "user",
+      "type": "string",
+      "label": {
+        "en": "User",
+        "fr": "Identifiant",
+        "de": "Benutzer",
+        "es": "Usuario"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "Your Prosegur Smart user name.",
+        "fr": "Votre identifiant Prosegur Smart.",
+        "de": "Ihr Prosegur-Smart-Benutzername.",
+        "es": "Su usuario de Prosegur Smart."
+      },
+      "placeholder": {
+        "en": "e.g. name@example.com",
+        "fr": "ex. nom@exemple.fr",
+        "de": "z. B. name@beispiel.de",
+        "es": "p. ej. nombre@ejemplo.es"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "description": {
+        "en": "Your Prosegur Smart password.",
+        "fr": "Votre mot de passe Prosegur Smart.",
+        "de": "Ihr Prosegur-Smart-Passwort.",
+        "es": "Su contraseña de Prosegur Smart."
+      },
+      "required": true
     },
     {
-      "key": "unit",
+      "key": "country",
       "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
+      "label": {
+        "en": "Country",
+        "fr": "Pays",
+        "de": "Land",
+        "es": "País"
+      },
+      "description": {
+        "en": "Country of your Prosegur contract.",
+        "fr": "Pays de votre contrat Prosegur.",
+        "de": "Land Ihres Prosegur-Vertrags.",
+        "es": "País de su contrato Prosegur."
+      },
+      "required": true,
+      "default": "ES",
       "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
+        {
+          "value": "ES",
+          "label": {
+            "en": "Spain",
+            "fr": "Espagne",
+            "de": "Spanien",
+            "es": "España"
+          }
+        },
+        {
+          "value": "PT",
+          "label": {
+            "en": "Portugal",
+            "fr": "Portugal",
+            "de": "Portugal",
+            "es": "Portugal"
+          }
+        },
+        {
+          "value": "AR",
+          "label": {
+            "en": "Argentina",
+            "fr": "Argentine",
+            "de": "Argentinien",
+            "es": "Argentina"
+          }
+        },
+        {
+          "value": "CL",
+          "label": {
+            "en": "Chile",
+            "fr": "Chili",
+            "de": "Chile",
+            "es": "Chile"
+          }
+        },
+        {
+          "value": "CO",
+          "label": {
+            "en": "Colombia",
+            "fr": "Colombie",
+            "de": "Kolumbien",
+            "es": "Colombia"
+          }
+        },
+        {
+          "value": "PY",
+          "label": {
+            "en": "Paraguay",
+            "fr": "Paraguay",
+            "de": "Paraguay",
+            "es": "Paraguay"
+          }
+        },
+        {
+          "value": "UY",
+          "label": {
+            "en": "Uruguay",
+            "fr": "Uruguay",
+            "de": "Uruguay",
+            "es": "Uruguay"
+          }
+        }
       ]
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the alarm status is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture de l’état de l’alarme, en secondes (une minute minimum).",
+        "de": "Wie oft der Alarmstatus gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Con qué frecuencia se lee el estado de la alarma, en segundos (mínimo un minuto)."
       },
       "required": false,
-      "default": 300,
+      "default": 120,
       "min": 60,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "alarm_status_changed",
+      "label": {
+        "en": "Alarm status changed",
+        "fr": "État de l’alarme modifié",
+        "de": "Alarmstatus geändert",
+        "es": "Estado de la alarma cambiado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The alarm panel went to another state (armed, disarmed...).",
+        "fr": "La centrale d’alarme est passée à un autre état (armée, désarmée...).",
+        "de": "Die Alarmzentrale hat den Zustand gewechselt (scharf, unscharf ...).",
+        "es": "La central de alarma cambió de estado (armada, desarmada...)."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Alarm panel",
+            "fr": "Centrale d’alarme",
+            "de": "Alarmzentrale",
+            "es": "Central de alarma"
+          }
         },
         {
-          "key": "target",
+          "key": "status",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "New status",
+            "fr": "Nouvel état",
+            "de": "Neuer Status",
+            "es": "Nuevo estado"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "disarmed",
+              "label": {
+                "en": "Disarmed",
+                "fr": "Désarmée",
+                "de": "Unscharf",
+                "es": "Desarmada"
+              }
+            },
+            {
+              "value": "armed",
+              "label": {
+                "en": "Armed",
+                "fr": "Armée",
+                "de": "Scharf",
+                "es": "Armada"
+              }
+            },
+            {
+              "value": "partial",
+              "label": {
+                "en": "Partially armed",
+                "fr": "Armée partiellement",
+                "de": "Teilweise scharf",
+                "es": "Armada parcialmente"
+              }
+            },
+            {
+              "value": "triggered",
+              "label": {
+                "en": "Alarm triggered",
+                "fr": "Alarme déclenchée",
+                "de": "Alarm ausgelöst",
+                "es": "Alarma disparada"
+              }
+            },
+            {
+              "value": "power_failure",
+              "label": {
+                "en": "Power failure",
+                "fr": "Coupure de courant",
+                "de": "Stromausfall",
+                "es": "Fallo de corriente"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "status",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "New status",
+            "fr": "Nouvel état",
+            "de": "Neuer Status",
+            "es": "Nuevo estado"
+          }
+        },
+        {
+          "key": "previous_status",
+          "type": "string",
+          "label": {
+            "en": "Previous status",
+            "fr": "État précédent",
+            "de": "Vorheriger Status",
+            "es": "Estado anterior"
+          }
+        },
+        {
+          "key": "installation",
+          "type": "string",
+          "label": {
+            "en": "Installation",
+            "fr": "Installation",
+            "de": "Installation",
+            "es": "Instalación"
+          }
+        }
+      ]
+    },
+    {
+      "key": "alarm_triggered",
+      "label": {
+        "en": "Alarm triggered",
+        "fr": "Alarme déclenchée",
+        "de": "Alarm ausgelöst",
+        "es": "Alarma disparada"
+      },
+      "description": {
+        "en": "The alarm went off: an intrusion was detected.",
+        "fr": "L’alarme s’est déclenchée : une intrusion a été détectée.",
+        "de": "Der Alarm wurde ausgelöst: ein Einbruch wurde erkannt.",
+        "es": "La alarma se disparó: se detectó una intrusión."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Alarm panel",
+            "fr": "Centrale d’alarme",
+            "de": "Alarmzentrale",
+            "es": "Central de alarma"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "installation",
+          "type": "string",
+          "label": {
+            "en": "Installation",
+            "fr": "Installation",
+            "de": "Installation",
+            "es": "Instalación"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "arm_alarm",
+      "label": {
+        "en": "Arm the alarm",
+        "fr": "Armer l’alarme",
+        "de": "Alarm scharf schalten",
+        "es": "Armar la alarma"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Arm the alarm panel, fully or partially.",
+        "fr": "Arme la centrale d’alarme, totalement ou partiellement.",
+        "de": "Schaltet die Alarmzentrale ganz oder teilweise scharf.",
+        "es": "Arma la central de alarma, total o parcialmente."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Alarm panel",
+            "fr": "Centrale d’alarme",
+            "de": "Alarmzentrale",
+            "es": "Central de alarma"
+          },
+          "required": true
+        },
+        {
+          "key": "mode",
+          "type": "select",
+          "label": {
+            "en": "Mode",
+            "fr": "Mode",
+            "de": "Modus",
+            "es": "Modo"
+          },
+          "required": false,
+          "default": "armed",
+          "options": [
+            {
+              "value": "armed",
+              "label": {
+                "en": "Total",
+                "fr": "Total",
+                "de": "Vollständig",
+                "es": "Total"
+              }
+            },
+            {
+              "value": "partial",
+              "label": {
+                "en": "Partial",
+                "fr": "Partiel",
+                "de": "Teilweise",
+                "es": "Parcial"
+              }
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "key": "status",
+          "type": "string",
+          "label": {
+            "en": "Resulting status",
+            "fr": "État obtenu",
+            "de": "Resultierender Status",
+            "es": "Estado resultante"
+          }
+        }
+      ]
+    },
+    {
+      "key": "disarm_alarm",
+      "label": {
+        "en": "Disarm the alarm",
+        "fr": "Désarmer l’alarme",
+        "de": "Alarm unscharf schalten",
+        "es": "Desarmar la alarma"
+      },
+      "description": {
+        "en": "Disarm the alarm panel.",
+        "fr": "Désarme la centrale d’alarme.",
+        "de": "Schaltet die Alarmzentrale unscharf.",
+        "es": "Desarma la central de alarma."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Alarm panel",
+            "fr": "Centrale d’alarme",
+            "de": "Alarmzentrale",
+            "es": "Central de alarma"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "status",
+          "type": "string",
+          "label": {
+            "en": "Resulting status",
+            "fr": "État obtenu",
+            "de": "Resultierender Status",
+            "es": "Estado resultante"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh_alarm",
+      "label": {
+        "en": "Read the alarm status",
+        "fr": "Lire l’état de l’alarme",
+        "de": "Alarmstatus lesen",
+        "es": "Leer el estado de la alarma"
+      },
+      "description": {
+        "en": "Read the panel status now, without waiting for the next refresh.",
+        "fr": "Lit l’état de la centrale maintenant, sans attendre le prochain rafraîchissement.",
+        "de": "Liest den Zentralenstatus sofort, ohne die nächste Aktualisierung.",
+        "es": "Lee el estado de la central ahora, sin esperar a la próxima actualización."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Alarm panel",
+            "fr": "Centrale d’alarme",
+            "de": "Alarmzentrale",
+            "es": "Central de alarma"
+          },
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "status",
+          "type": "string",
+          "label": {
+            "en": "Resulting status",
+            "fr": "État obtenu",
+            "de": "Resultierender Status",
+            "es": "Estado resultante"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "alarm_status",
+      "label": {
+        "en": "Prosegur alarm",
+        "fr": "Alarme Prosegur",
+        "de": "Prosegur-Alarm",
+        "es": "Alarma Prosegur"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "State of your alarm panels, with arm and disarm shortcuts.",
+        "fr": "État de vos centrales d’alarme, avec raccourcis pour armer et désarmer.",
+        "de": "Status Ihrer Alarmzentralen mit Kurzbefehlen zum Schärfen und Entschärfen.",
+        "es": "Estado de sus centrales de alarma, con accesos para armar y desarmar."
+      },
+      "icon": "shield",
+      "action_timeout_seconds": 30
     }
-  ]
+  ],
+  "countries": ["ES", "PT", "AR", "CL", "CO", "PY", "UY"]
 }
