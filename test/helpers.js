@@ -21,7 +21,12 @@ export function createFakeProsegur({
   backend.fetch = async (url, options = {}) => {
     const path = new URL(url).pathname.replace('/smart-server/ws', '');
     const method = options.method ?? 'GET';
-    backend.calls.push({ method, path, body: options.body ? JSON.parse(options.body) : undefined });
+    backend.calls.push({
+      method,
+      path,
+      body: options.body ? JSON.parse(options.body) : undefined,
+      signal: options.signal,
+    });
     if (path === '/access/login') {
       backend.loginCount += 1;
       const { password } = JSON.parse(options.body);
