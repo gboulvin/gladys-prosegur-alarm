@@ -9,6 +9,10 @@
 
 const SMART_SERVER_WS = 'https://api-smart.prosegur.cloud/smart-server/ws';
 
+// `fetch` alone waits up to 5 minutes for a silent server: every request gives
+// up after this deadline instead.
+export const REQUEST_TIMEOUT_MS = 15_000;
+
 const WEB_ORIGIN = {
   origin: 'https://smart.prosegur.com/smart-individuo',
   referer: 'https://smart.prosegur.com/smart-individuo/login.html',
@@ -110,6 +114,7 @@ export class ProsegurClient {
         platform: 'smart2',
         provider: null,
       }),
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
     if (!response.ok) {
       throw new ProsegurError(`Login refused (HTTP ${response.status})`);
@@ -130,6 +135,7 @@ export class ProsegurClient {
       method,
       headers: this.#headers(),
       body: json === undefined ? undefined : JSON.stringify(json),
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
     if (response.status >= 400 && response.status < 500 && response.status !== 404) {
       // Expired token: log in again once, a second refusal is a real refusal.

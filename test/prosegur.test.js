@@ -54,3 +54,12 @@ test('setStatus and requestImage send what the API expects', async () => {
     ],
   );
 });
+
+test('every Prosegur request carries a deadline', async () => {
+  const backend = createFakeProsegur();
+  const client = new ProsegurClient(credentials, backend.fetch);
+  await client.listInstallations();
+  await client.setStatus('I-1', 'AT');
+  assert.equal(backend.calls.length, 3);
+  for (const call of backend.calls) assert.ok(call.signal instanceof AbortSignal, call.path);
+});
